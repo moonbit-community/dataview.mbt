@@ -24,16 +24,16 @@ test "read_uint16_be basic functionality" {
 test "write_uint16_le basic functionality" {
   let data = Array::make(4, b'\x00')
   @dataview.write_uint16_le(data.mut_view(), 0, 0x1234U)
-  inspect(data[0], content="b'\\x34'") // 0x34
-  inspect(data[1], content="b'\\x12'") // 0x12
+  assert_eq(data[0], b'\x34') // 0x34
+  assert_eq(data[1], b'\x12') // 0x12
 }
 
 ///|
 test "write_uint16_be basic functionality" {
   let data = Array::make(4, b'\x00')
   @dataview.write_uint16_be(data.mut_view(), 0, 0x1234U)
-  inspect(data[0], content="b'\\x12'") // 0x12
-  inspect(data[1], content="b'\\x34'") // 0x34
+  assert_eq(data[0], b'\x12') // 0x12
+  assert_eq(data[1], b'\x34') // 0x34
 }
 
 ///|
@@ -64,20 +64,20 @@ test "read_uint32_be basic functionality" {
 test "write_uint32_le basic functionality" {
   let data = Array::make(8, b'\x00')
   @dataview.write_uint32_le(data.mut_view(), 0, 0x12345678U)
-  inspect(data[0], content="b'\\x78'") // 0x78
-  inspect(data[1], content="b'\\x56'") // 0x56
-  inspect(data[2], content="b'\\x34'") // 0x34
-  inspect(data[3], content="b'\\x12'") // 0x12
+  assert_eq(data[0], b'\x78') // 0x78
+  assert_eq(data[1], b'\x56') // 0x56
+  assert_eq(data[2], b'\x34') // 0x34
+  assert_eq(data[3], b'\x12') // 0x12
 }
 
 ///|
 test "write_uint32_be basic functionality" {
   let data = Array::make(8, b'\x00')
   @dataview.write_uint32_be(data.mut_view(), 0, 0x12345678U)
-  inspect(data[0], content="b'\\x12'") // 0x12
-  inspect(data[1], content="b'\\x34'") // 0x34
-  inspect(data[2], content="b'\\x56'") // 0x56
-  inspect(data[3], content="b'\\x78'") // 0x78
+  assert_eq(data[0], b'\x12') // 0x12
+  assert_eq(data[1], b'\x34') // 0x34
+  assert_eq(data[2], b'\x56') // 0x56
+  assert_eq(data[3], b'\x78') // 0x78
 }
 
 ///|
@@ -104,16 +104,16 @@ test "read_uint16_be with offset" {
 test "write_uint16_le with offset" {
   let data = Array::make(8, b'\x00')
   @dataview.write_uint16_le(data.mut_view(), 3, 0xABCDU)
-  inspect(data[3], content="b'\\xCD'") // 0xCD
-  inspect(data[4], content="b'\\xAB'") // 0xAB
+  assert_eq(data[3], b'\xCD') // 0xCD
+  assert_eq(data[4], b'\xAB') // 0xAB
 }
 
 ///|
 test "write_uint16_be with offset" {
   let data = Array::make(8, b'\x00')
   @dataview.write_uint16_be(data.mut_view(), 3, 0xABCDU)
-  inspect(data[3], content="b'\\xAB'") // 0xAB
-  inspect(data[4], content="b'\\xCD'") // 0xCD
+  assert_eq(data[3], b'\xAB') // 0xAB
+  assert_eq(data[4], b'\xCD') // 0xCD
 }
 
 ///|
@@ -144,20 +144,20 @@ test "read_uint32_be with offset" {
 test "write_uint32_le with offset" {
   let data = Array::make(12, b'\x00')
   @dataview.write_uint32_le(data.mut_view(), 5, 0x9ABCDEF0U)
-  inspect(data[5], content="b'\\xF0'") // 0xF0
-  inspect(data[6], content="b'\\xDE'") // 0xDE
-  inspect(data[7], content="b'\\xBC'") // 0xBC
-  inspect(data[8], content="b'\\x9A'") // 0x9A
+  assert_eq(data[5], b'\xF0') // 0xF0
+  assert_eq(data[6], b'\xDE') // 0xDE
+  assert_eq(data[7], b'\xBC') // 0xBC
+  assert_eq(data[8], b'\x9A') // 0x9A
 }
 
 ///|
 test "write_uint32_be with offset" {
   let data = Array::make(12, b'\x00')
   @dataview.write_uint32_be(data.mut_view(), 5, 0x9ABCDEF0U)
-  inspect(data[5], content="b'\\x9A'") // 0x9A
-  inspect(data[6], content="b'\\xBC'") // 0xBC
-  inspect(data[7], content="b'\\xDE'") // 0xDE
-  inspect(data[8], content="b'\\xF0'") // 0xF0
+  assert_eq(data[5], b'\x9A') // 0x9A
+  assert_eq(data[6], b'\xBC') // 0xBC
+  assert_eq(data[7], b'\xDE') // 0xDE
+  assert_eq(data[8], b'\xF0') // 0xF0
 }
 
 ///|
@@ -202,13 +202,13 @@ test "write_uint16_le boundary values" {
 
   // Test with 0
   @dataview.write_uint16_le(data.mut_view(), 0, 0U)
-  inspect(data[0], content="b'\\x00'") // 0x00
-  inspect(data[1], content="b'\\x00'") // 0x00
+  assert_eq(data[0], b'\x00') // 0x00
+  assert_eq(data[1], b'\x00') // 0x00
 
   // Test with maximum value (0xFFFF)
   @dataview.write_uint16_le(data.mut_view(), 0, 0xFFFFU)
-  inspect(data[0], content="b'\\xFF'") // 0xFF
-  inspect(data[1], content="b'\\xFF'") // 0xFF
+  assert_eq(data[0], b'\xFF') // 0xFF
+  assert_eq(data[1], b'\xFF') // 0xFF
 }
 
 ///|
@@ -217,13 +217,13 @@ test "write_uint16_be boundary values" {
 
   // Test with 0
   @dataview.write_uint16_be(data.mut_view(), 0, 0U)
-  inspect(data[0], content="b'\\x00'") // 0x00
-  inspect(data[1], content="b'\\x00'") // 0x00
+  assert_eq(data[0], b'\x00') // 0x00
+  assert_eq(data[1], b'\x00') // 0x00
 
   // Test with maximum value (0xFFFF)
   @dataview.write_uint16_be(data.mut_view(), 0, 0xFFFFU)
-  inspect(data[0], content="b'\\xFF'") // 0xFF
-  inspect(data[1], content="b'\\xFF'") // 0xFF
+  assert_eq(data[0], b'\xFF') // 0xFF
+  assert_eq(data[1], b'\xFF') // 0xFF
 }
 
 ///|
@@ -273,13 +273,13 @@ test "write_uint32_le boundary values" {
   // Test with 0
   @dataview.write_uint32_le(data.mut_view(), 0, 0U)
   for i = 0; i < 4; i = i + 1 {
-    inspect(data[i], content="b'\\x00'") // 0x00
+    assert_eq(data[i], b'\x00') // 0x00
   }
 
   // Test with maximum value (0xFFFFFFFF)
   @dataview.write_uint32_le(data.mut_view(), 0, 0xFFFFFFFFU)
   for i = 0; i < 4; i = i + 1 {
-    inspect(data[i], content="b'\\xFF'") // 0xFF
+    assert_eq(data[i], b'\xFF') // 0xFF
   }
 }
 
@@ -290,13 +290,13 @@ test "write_uint32_be boundary values" {
   // Test with 0
   @dataview.write_uint32_be(data.mut_view(), 0, 0U)
   for i = 0; i < 4; i = i + 1 {
-    inspect(data[i], content="b'\\x00'") // 0x00
+    assert_eq(data[i], b'\x00') // 0x00
   }
 
   // Test with maximum value (0xFFFFFFFF)
   @dataview.write_uint32_be(data.mut_view(), 0, 0xFFFFFFFFU)
   for i = 0; i < 4; i = i + 1 {
-    inspect(data[i], content="b'\\xFF'") // 0xFF
+    assert_eq(data[i], b'\xFF') // 0xFF
   }
 }
 
